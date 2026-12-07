@@ -1,15 +1,24 @@
--- loads the colorscheme (colors/734.lua and colors/734-light.lua call `load`).
--- besides highlight groups, it routes the cursor through `cursor` so the
--- theme, not the terminal, colors it, and flashes yanks with `yank734`.
+-- Colorscheme loader for 734 (dark) and 734-light (light).
 --
--- options `:colorscheme 734`:
+-- Options (set before `:colorscheme 734`):
 --   vim.g.theme734_cursor = false  -- leave 'guicursor' alone
---   vim.g.theme734_yank = false    -- no yank flash
+--   vim.g.theme734_yank   = false  -- disable yank flash
 
 local M = {}
 
--- variant is "dark" or "light" - just write 734 for dark mode and add -light for lightmode
+local function clear_cache()
+	for mod in pairs(package.loaded) do
+		if mod == "theme734" or mod:match("^theme734%.") then
+			package.loaded[mod] = nil
+		end
+	end
+end
+
+-- Load `variant` ("dark" or "light"). Re-reads palettes.lua and groups.lua on
+-- every call so edits appear immediately without restarting Neovim.
 function M.load(variant)
+	variant = variant == "light" and "light" or "dark"
+
 	vim.o.background = variant
 	vim.cmd("hi clear")
 	if vim.g.syntax_on then
@@ -17,19 +26,21 @@ function M.load(variant)
 	end
 	vim.g.colors_name = variant == "light" and "734-light" or "734"
 
-	-- re-read the color files on every :colorscheme, like a .vim colorscheme
-	-- is re-sourced, so edits show up without restarting
 	package.loaded["theme734.palettes"] = nil
 	package.loaded["theme734.groups"] = nil
-	local c = require("theme734.palettes")[variant]
-	for name, spec in pairs(require("theme734.groups")(c)) do
+
+	local palette = require("theme734.palettes")[variant]
+	local groups = require("theme734.groups")(palette)
+	for name, spec in pairs(groups) do
 		vim.api.nvim_set_hl(0, name, spec)
 	end
-	for i, color in ipairs(c.ansi) do -- :terminal's 16 ANSI colors
+
+	for i, color in ipairs(palette.ansi) do
 		vim.g["terminal_color_" .. (i - 1)] = color
 	end
 
-	-- "a:" adds the highlight to every mode without changing cursor shapes
+	-- Route cursor color through Cursor/lCursor so the theme drives OSC 12
+	-- without altering cursor shapes configured by the user.
 	local gc = vim.o.guicursor
 	if vim.g.theme734_cursor ~= false and gc ~= "" and not gc:find("Cursor/lCursor", 1, true) then
 		vim.opt.guicursor:append("a:Cursor/lCursor")
@@ -44,6 +55,18 @@ function M.load(variant)
 			end
 		end,
 	})
+end
+
+-- Reload the active 734 variant from disk (useful during live theme iteration).
+function M.reload()
+	local name = vim.g.colors_name
+	if not name or not name:match("^734") then
+		return
+	end
+	clear_cache()
+	pcall(vim.cmd.colorscheme, name)
+	vim.cmd("redrawstatus!")
+	vim.cmd("redraw!")
 end
 
 return M

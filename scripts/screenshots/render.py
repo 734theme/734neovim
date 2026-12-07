@@ -13,10 +13,10 @@ from pathlib import Path
 
 # window chrome and the cursor, per variant; everything else comes from the capture
 THEME = {
-    "dark": {"bg": "#161719", "fg": "#c5c8c6", "bar": "#000000", "title": "#c5c8c6",
-             "edge": "rgba(255,255,255,.09)", "cursor": "#d77757", "on_cursor": "#000000"},
-    "light": {"bg": "#ffffff", "fg": "#241f31", "bar": "#e2e0f6", "title": "#6c6873",
-              "edge": "rgba(0,0,0,.10)", "cursor": "#d77757", "on_cursor": "#000000"},
+    "dark": {"bg": "#0d0d0d", "fg": "#bbc0c5", "bar": "#151515", "title": "#a09b80",
+             "edge": "rgba(255,255,255,.09)", "cursor": "#bf9540", "on_cursor": "#0d0d0d"},
+    "light": {"bg": "#fcfcfc", "fg": "#241f31", "bar": "#f2f2f2", "title": "#6a696e",
+              "edge": "rgba(0,0,0,.10)", "cursor": "#1c71d8", "on_cursor": "#fcfcfc"},
 }
 
 SGR = re.compile(r"\x1b\[([0-9;:]*)m")
@@ -161,10 +161,10 @@ def main():
   .window {{ position: absolute; inset: 0; border-radius: 12px; overflow: hidden; }}
   .overlay {{ clip-path: polygon(64% 0, 100% 0, 100% 100%, 40% 100%); }}
   .bar {{ position: relative; height: 40px; display: flex; align-items: center; gap: 8px; padding: 0 16px;
-         font: 500 13px/1 "JetBrainsMono Nerd Font", monospace; letter-spacing: .02em; }}
+         font: 500 13px/1 "JetBrainsMono Nerd Font", "JetBrains Mono", "Iosevka Nerd Font Mono", monospace; letter-spacing: .02em; }}
   .bar i {{ width: 12px; height: 12px; border-radius: 50%; display: block; }}
   .bar span {{ position: absolute; left: 0; right: 0; text-align: center; pointer-events: none; }}
-  .term {{ padding: {pad_y}px {pad_x}px; font: 15px/{line_h}px "JetBrainsMono Nerd Font", monospace;
+  .term {{ padding: {pad_y}px {pad_x}px; font: 15px/{line_h}px "JetBrainsMono Nerd Font", "JetBrains Mono", "Iosevka Nerd Font Mono", monospace;
           font-variant-ligatures: none; }}
   .row {{ height: {line_h}px; white-space: pre; }}
 </style>

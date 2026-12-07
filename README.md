@@ -1,6 +1,6 @@
 # 734
 
-a theme that includes a mirrored* dark and light mode **designed** to be **as readable as possible** while staying **beautiful**.
+a theme that is **designed** to be **as readable as possible** while staying **beautiful**.
 
 ![734 dark and 734-light, split diagonally](images/hero.png)
 
