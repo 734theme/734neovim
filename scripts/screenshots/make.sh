@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# regenerates images/734-dark.png, images/734-light.png and images/hero.png
+# regenerates images/734dark.png, images/734light.png and images/hero.png
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
 images=$here/../../images
@@ -36,10 +36,10 @@ shoot() { # <html> <png> <size from render.py>
 	fi
 }
 
-shoot "$tmp/dark.html" "$images/734-dark.png" \
+shoot "$tmp/dark.html" "$images/734dark.png" \
 	"$("$here/render.py" "$tmp/dark.html" "palette.ts — colorscheme 734" "$tmp/dark.ansi")"
-shoot "$tmp/light.html" "$images/734-light.png" \
-	"$("$here/render.py" "$tmp/light.html" "palette.ts — colorscheme 734-light" "$tmp/light.ansi")"
+shoot "$tmp/light.html" "$images/734light.png" \
+	"$("$here/render.py" "$tmp/light.html" "palette.ts — colorscheme 734light" "$tmp/light.ansi")"
 shoot "$tmp/hero.html" "$images/hero.png" \
-	"$("$here/render.py" "$tmp/hero.html" "palette.ts — 734 / 734-light" "$tmp/dark.ansi" "$tmp/light.ansi")"
-ls -l "$images"/734-dark.png "$images"/734-light.png "$images"/hero.png
+	"$("$here/render.py" "$tmp/hero.html" "palette.ts — 734 / 734light" "$tmp/dark.ansi" "$tmp/light.ansi")"
+ls -l "$images"/734dark.png "$images"/734light.png "$images"/hero.png

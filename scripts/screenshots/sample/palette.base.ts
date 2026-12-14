@@ -1,30 +1,32 @@
-import type { Variant } from "./types";
+import type { variant } from "./types";
 
-// Every syntax role gets its own hue; punctuation stays grey.
-const ORANGE = "#ff6900";
-const CONTRAST_MIN = 4.3;
+// every syntax role gets its own hue; punctuation stays grey.
+const orange = "#ff6900";
+const contrast_min = 4.3;
 
-export interface Palette {
+export interface palette {
   name: string;
-  variant: Variant;
-  colors: Record<string, string>;
+  variant: variant;
+  colors: { [role: string]: string };
 }
 
-export function contrast(hex: string, variant: Variant): number {
+export function contrast(hex: string, variant: variant): number {
   const bg = variant === "dark" ? 0x000000 : 0xfdfaf6;
-  return Math.abs(parseInt(hex.slice(1), 16) - bg) / 0xffffff * 21;
+  const d = +`0x${hex.slice(1)}` - bg;
+  return (d < 0 ? -d : d) / 0xffffff * 21;
 }
 
-export async function loadPalette(url: string): Promise<Palette> {
+export async function loadpalette(url: string) {
   const res = await fetch(url);
-  const palette = (await res.json()) as Palette;
+  const palette = (await res.json()) as palette;
   if (!palette.colors.cursor) {
-    palette.colors.cursor = ORANGE;
+    palette.colors.cursor = orange;
   }
 
-  for (const [role, hex] of Object.entries(palette.colors)) {
-    if (contrast(hex, palette.variant) < CONTRAST_MIN) {
-      throw new Error(`${role} fails WCAG AA: ${hex}`);
+  for (const role in palette.colors) {
+    const hex = palette.colors[role];
+    if (contrast(hex, palette.variant) < contrast_min) {
+      throw `${role} fails wcag aa: ${hex}`;
     }
   }
   return palette;

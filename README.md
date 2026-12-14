@@ -1,27 +1,26 @@
-# 734
+# 734neovim
 
 a theme that is **designed** to be **as readable as possible** while staying **beautiful**.
 
-![734 dark and 734-light, split diagonally](images/hero.png)
-
 `:colorscheme 734`
 
-![734 dark variant](images/734-dark.png)
+![734 dark variant](images/734dark.png)
 
-`:colorscheme 734-light`
+`:colorscheme 734light`
 
-![734-light variant](images/734-light.png)
+![734light variant](images/734light.png)
 
 **installing with lazy.nvim**
 
 ```lua
 -- ~/.config/nvim/lua/plugins/734.lua
 return {
-  "Paulo-Camacho/734",
+  "734theme/734neovim",
+  name = "734",
   lazy = false,
   priority = 1000,
   config = function()
-    vim.cmd.colorscheme("734") -- or "734-light"
+    vim.cmd.colorscheme("734") -- or "734light"
   end,
 }
 ```
@@ -29,8 +28,8 @@ return {
 **installing with vim.pack (Neovim 0.12+)**
 ```lua
 -- ~/.config/nvim/init.lua
-vim.pack.add({ "https://github.com/Paulo-Camacho/734" })
-vim.cmd.colorscheme("734") -- or "734-light"
+vim.pack.add({ "https://github.com/734theme/734neovim" })
+vim.cmd.colorscheme("734") -- or "734light"
 ```
 
 **manual install**
@@ -56,6 +55,8 @@ vim.g.theme734_cursor = false -- turn off orange cursor
 vim.g.theme734_yank = false -- turn off orange yank highlight
 ```
 
-**license**
+**also available for**
 
-[mit](./LICENSE)
+[vscode](https://github.com/734theme/734vscode) · [obsidian](https://github.com/734theme/734obsidian)
+
+**license** · [mit](./LICENSE)

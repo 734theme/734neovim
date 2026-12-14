@@ -151,7 +151,7 @@ def main():
     if light:
         lbody, _, _ = grid(light, "light")
         windows += window(lbody, "light", title, "overlay")
-    cell_w, line_h, pad_x, pad_y = 9, 20, 18, 14  # 15px JetBrains Mono: 0.6em advance
+    cell_w, line_h, pad_x, pad_y = 9, 22, 18, 14  # 18px Iosevka Nerd Font Mono: 0.5em advance
     w, h = cols * cell_w + 2 * pad_x, 40 + nrows * line_h + 2 * pad_y
     Path(out).write_text(f"""<!doctype html><meta charset="utf-8">
 <style>
@@ -161,10 +161,10 @@ def main():
   .window {{ position: absolute; inset: 0; border-radius: 12px; overflow: hidden; }}
   .overlay {{ clip-path: polygon(64% 0, 100% 0, 100% 100%, 40% 100%); }}
   .bar {{ position: relative; height: 40px; display: flex; align-items: center; gap: 8px; padding: 0 16px;
-         font: 500 13px/1 "JetBrainsMono Nerd Font", "JetBrains Mono", "Iosevka Nerd Font Mono", monospace; letter-spacing: .02em; }}
+         font: 500 15px/1 "Iosevka Nerd Font Mono", monospace; letter-spacing: .02em; }}
   .bar i {{ width: 12px; height: 12px; border-radius: 50%; display: block; }}
   .bar span {{ position: absolute; left: 0; right: 0; text-align: center; pointer-events: none; }}
-  .term {{ padding: {pad_y}px {pad_x}px; font: 15px/{line_h}px "JetBrainsMono Nerd Font", "JetBrains Mono", "Iosevka Nerd Font Mono", monospace;
+  .term {{ padding: {pad_y}px {pad_x}px; font: 18px/{line_h}px "Iosevka Nerd Font Mono", monospace;
           font-variant-ligatures: none; }}
   .row {{ height: {line_h}px; white-space: pre; }}
 </style>

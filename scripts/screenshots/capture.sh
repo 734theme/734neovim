@@ -6,7 +6,7 @@
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
 variant=$1 out=$2
-cols=${SHOT_COLS:-100} rows=${SHOT_ROWS:-32}
+cols=${SHOT_COLS:-100} rows=${SHOT_ROWS:-34}
 
 # the project dir is named 734 so the statusline path reads 734/src/palette.ts
 work=$(mktemp -d)/734

@@ -1,1 +1,1 @@
-export type Variant = "dark" | "light";
+export type variant = "dark" | "light";

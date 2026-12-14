@@ -1,4 +1,4 @@
--- Colorscheme loader for 734 (dark) and 734-light (light).
+-- Colorscheme loader for 734 (dark) and 734light (light).
 --
 -- Options (set before `:colorscheme 734`):
 --   vim.g.theme734_cursor = false  -- leave 'guicursor' alone
@@ -24,7 +24,7 @@ function M.load(variant)
 	if vim.g.syntax_on then
 		vim.cmd("syntax reset")
 	end
-	vim.g.colors_name = variant == "light" and "734-light" or "734"
+	vim.g.colors_name = variant == "light" and "734light" or "734"
 
 	package.loaded["theme734.palettes"] = nil
 	package.loaded["theme734.groups"] = nil

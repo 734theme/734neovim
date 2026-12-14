@@ -1,4 +1,4 @@
--- Highlight groups for 734 and 734-light, built from a palette `c` (palettes.lua).
+-- Highlight groups for 734 and 734light, built from a palette `c` (palettes.lua).
 --
 -- Organized by section so any visual tweak is easy to find and change:
 --   1. Editor UI (canvas, cursor, selection, search, gutter, floats, menus, bars)

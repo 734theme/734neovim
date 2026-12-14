@@ -1,4 +1,4 @@
--- Color palettes for 734 (dark) and 734-light (light).
+-- Color palettes for 734 (dark) and 734light (light).
 --
 -- Derived directly from the 734 Obsidian theme (theme.css). Every highlight
 -- group in lua/theme734/groups.lua references these semantic roles, so editing
@@ -7,7 +7,7 @@
 -- Every syntax and text color clears WCAG AA (4.5:1+) on both `bg` and `surface`.
 
 local palettes = {
-	-- Near-black canvas, amber accent, VS Code / Cursor-style syntax, per-level headings.
+	-- Near-black canvas, amber accent, vscode / cursor-style syntax, per-level headings.
 	dark = {
 		-- Surfaces & chrome (--background-*, --border-subtle, --control-muted*)
 		bg = "#0d0d0d", -- --background-primary: editor canvas

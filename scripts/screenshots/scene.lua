@@ -1,10 +1,17 @@
 -- Sets up the screenshot scene once ts_ls has attached and published its
--- diagnostics: a search for CONTRAST_MIN, the cursor on a call to
+-- diagnostics: a search for contrast_min, the cursor on a call to
 -- `contrast`, and its hover float. Writes $SHOT_DONE when ready.
-vim.cmd.colorscheme(vim.env.SHOT_VARIANT == "light" and "734-light" or "734")
+-- shoot this checkout, not whatever copy of 734 the user's config installed
+vim.opt.rtp:prepend(vim.fn.fnamemodify(debug.getinfo(1, "S").source:sub(2), ":p:h:h:h"))
+for mod in pairs(package.loaded) do
+	if mod:match("^theme734") then
+		package.loaded[mod] = nil
+	end
+end
+vim.cmd.colorscheme(vim.env.SHOT_VARIANT == "light" and "734light" or "734")
 
 local function ready()
-	vim.cmd("let @/ = 'CONTRAST_MIN' | set hlsearch")
+	vim.cmd("let @/ = 'contrast_min' | set hlsearch")
 	local row = vim.fn.search("contrast(hex, palette", "nw")
 	local col = vim.fn.getline(row):find("contrast") - 1
 	vim.api.nvim_win_set_cursor(0, { row, col })
