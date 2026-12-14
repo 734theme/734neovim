@@ -1,5 +1,7 @@
 # 734neovim
 
+<p align="center"><img src="images/icon.png" width="128" alt="734"></p>
+
 a theme that is **designed** to be **as readable as possible** while staying **beautiful**.
 
 `:colorscheme 734`
